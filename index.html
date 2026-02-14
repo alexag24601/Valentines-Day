@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To my Ryan <3</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+    background-color: #ffeef5;
+
+    background-image: 
+        radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px),
+        radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 4px 4px, 6px 6px;
+    background-position: 0 0, 2px 2px;
+    transition: background 0.6s ease;
+}
+
+/* Diary Card */
+.card {
+    width: 650px;
+    margin: 60px auto;
+    background: #fffafc;
+    border: 3px solid #ffc2dd;
+    padding: 45px;
+    border-radius: 14px;
+    box-shadow: 
+        0 0 25px rgba(255, 182, 193, 0.4),
+        0 10px 30px rgba(255, 182, 193, 0.2);
+    position: relative;
+    z-index: 100;
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 52px;
+    color: #ff66a3;
+    text-align: center;
+}
+
+h2{
+    font-family: 'Great Vibes', cursive;
+    font-size: 20px;
+    color: #ff66a3;
+    text-align: center;
+
+}
+.date {
+    text-align: center;
+    font-size: 14px;
+    color: #cc6699;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 18px;
+    color: #b84d80;
+    line-height: 1.9;
+    text-align: center;
+
+}
+
+/* Buttons */
+.button-group {
+    text-align: center;
+    margin-top: 25px;
+}
+
+button {
+    background-color: #ffb6d9;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 14px;
+    margin: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff8fc4;
+    color: white;
+}
+
+/* Reasons Section */
+#reasons {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff0f7;
+    border-radius: 10px;
+    border: 1px solid #ffc2dd;
+}
+
+#reasons ul {
+    padding-left: 20px;
+    color: #b84d80;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 6s linear forwards;
+    z-index: 200;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 0.9; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Music iframe styling */
+.music-frame {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: none;
+    z-index: 300;
+    width: 400px;
+    height: 90px;
+    border-radius: 12px; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>My Love,</h1>
+    <h2> ⁺˚⋆｡°✩₊✩°｡⋆˚⁺⁺˚⋆｡°✩₊✩°｡⋆˚⁺⁺˚⋆｡°✩₊✩°｡⋆˚⁺ </h2>
+    <div class="date">February 14th, 2026</div>
+    <p>
+        To my favorite person in the world,<br>
+        The dream I get to keep <br>
+        Your smile brightens my darkest days, <br>
+        and your love fills my heart in ways words can't fully describe<br>
+        I am so grateful for you, forever and always!<br>
+        I love youuu!
+   </p>
+
+    <div class="button-group">
+        <button onclick="showLove()">Seal With Love (๛ ˘ ³˘ )♡</button>
+        <button onclick="changeMood()">Change Mood ₊ ⊹</button>
+        <button onclick="showReasons()">Why I Love You ˚♡ɞ˚</button>
+    </div>
+
+    <div id="reasons">
+        <ul>
+            <li>You make ordinary days feel magical ( ˘͈ ᵕ ˘͈♡)</li>
+            <li>Your laugh is my favorite sound ˚⟡˖ ࣪</li>
+            <li>Your big, bright, beautiful brown eyes ❀˖°</li>
+            <li>You understand me in ways no one else ever has (•ᴗ•,)</li>
+            <li>You make my world brighter just by being in it <3( •̥́ ᦷ •̀ )</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- Music iframe -->
+<iframe 
+    class="music-frame"
+    src="https://drive.google.com/file/d/1ruu_w485fKIr67J_nSbeQx3bgcZfwd1Z/preview" 
+    allow="autoplay">
+</iframe>
+
+<script>
+
+/* Simple Love Message */
+function showLove() {
+    alert("Hee! MWUAH!! I love you!! :D 💖");
+}
+
+/* Click anywhere to create heart */
+document.addEventListener("click", function(e) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💗";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.fontSize = (Math.random() * 10 + 18) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+});
+
+/* Mood changer */
+let mood = 0;
+function changeMood() {
+    const moods = [
+        "#579eff",
+        "#ed6b6b",
+        "#be9cff",
+        "#3fbf43",
+        "#f5e47f",
+        "#ffa8f2"
+    ];
+    document.body.style.backgroundColor = moods[mood];
+    mood = (mood + 1) % moods.length;
+}
+
+/* Show / Hide Reasons */
+function showReasons() {
+    const section = document.getElementById("reasons");
+    section.style.display = 
+        section.style.display === "none" ? "block" : "none";
+}
+
+</script>
+
+</body>
+</html>
